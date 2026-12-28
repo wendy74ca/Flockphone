@@ -85,7 +85,7 @@ const D={"acanthis-flammea": {"i": "UklGRgwuAABXRUJQVlA4WAoAAAAQAAAAAwEAtwAAQUxQ
 const PL=[['Southern Alberta',[['Lethbridge',[49.6956,-112.8451,12]],['Park Lake Provincial Park',[49.8128,-112.92,6]],['Waterton Lakes National Park',[49.0833,-113.9167,12]],['Beauvais Lake Provincial Park',[49.4142,-114.115,5]],['Police Outpost Provincial Park',[49.0061,-113.4622,6]]]],
 ['Steveston & Richmond, BC',[['Steveston (whole area)',[49.1257,-123.1829,4]],['Richmond (whole city)',[49.155,-123.125,11]]]],
 ['Nelson, BC (Kootenays)',[['Nelson (whole area)',[49.4928,-117.2948,12]],['Lakeside Park & Nelson waterfront','lakeside park|nelson waterfront',[49.4928,-117.2948,40]],['Kokanee Creek Provincial Park','kokanee creek',[49.4928,-117.2948,40]],['Balfour & Ainsworth (Kootenay Lake)','balfour|ainsworth',[49.4928,-117.2948,40]]]],
-['Richmond hotspots',[['Garry Point Park','garry point'],['Reifel Bird Sanctuary (Delta)',[49.0995,-123.1790,1.5]],['West Dyke Trail','west dyke'],['Britannia Shipyards Foreshore','britannia'],['Terra Nova Rural Park',[49.1716,-123.1957,1.2]],['Richmond Nature Park','richmond nature park'],['Minoru Park Ponds','minoru'],['South Arm Marshes & Fraser Foreshore','south arm'],['Iona Beach Regional Park','iona beach'],['Iona Jetty','iona jetty'],['Sea Island Conservation Area','sea island'],['McDonald Beach Park',[49.2129,-123.1674,1.2]],['Sturgeon Bank Foreshore','sturgeon bank'],['Finn Slough','finn slough'],['South Dyke Trail','south dyke']]]];
+['Richmond hotspots',[['Garry Point Park','garry point'],['Reifel Bird Sanctuary (Delta)',[49.0995,-123.1790,1.5]],['West Dyke Trail','west dyke'],['Britannia Shipyards Foreshore','britannia'],['Terra Nova Rural Park',[49.1716,-123.1957,1.2]],['Richmond Nature Park','richmond nature park'],['Minoru Park Ponds','minoru'],['South Arm Marshes & Fraser Foreshore','south arm'],['Iona Beach Regional Park','iona beach'],['Iona Jetty','iona jetty'],['Sea Island Conservation Area','sea island'],['McDonald Beach Park',[49.2129,-123.1674,1.2]],['Finn Slough','finn slough'],['South Dyke Trail','south dyke']]]];
 const P=PL.flatMap(g=>g[1]),find=n=>P.find(p=>p[0]===n)||P[0];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -466,7 +466,7 @@ const opt=p=>`<option>${esc(p[0])}</option>`;
 function fillLoc(ri){const gs=REG[ri][1].map(n=>PL.find(g=>g[0]===n));
   $('#loc').innerHTML=gs.length>1?gs.map(g=>`<optgroup label="${esc(g[0]==='Richmond hotspots'?'Richmond hotspots':'Whole areas')}">${g[1].map(opt).join('')}</optgroup>`).join(''):gs[0][1].map(opt).join('')}
 $('#reg').innerHTML=REG.map((r,i)=>`<option value="${i}">${esc(r[0])}</option>`).join('');
-{const sv=find(ls('loc')||'Steveston (whole area)'),gi=PL.findIndex(g=>g[1].includes(sv)),ri=Math.max(0,REG.findIndex(r=>r[1].includes(PL[gi][0])));
+{const sv=P.find(p=>p[0]===ls('loc'))||find('Steveston (whole area)'),gi=PL.findIndex(g=>g[1].includes(sv)),ri=Math.max(0,REG.findIndex(r=>r[1].includes(PL[gi][0])));
  $('#reg').value=ri;fillLoc(ri);$('#loc').value=sv[0]}
 $('#reg').onchange=()=>{setNear(0);fillLoc(+$('#reg').value);ls('loc',$('#loc').value);load()};
 $('#loc').onchange=()=>{setNear(0);ls('loc',$('#loc').value);load()};$('#back').value=ls('bk')||'7';$('#back').onchange=()=>{ls('bk',$('#back').value);load()};
