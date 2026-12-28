@@ -199,8 +199,8 @@ function coordsFor(p,skip){if(!p)return null;for(const v of Object.values(ML))fo
 function ebirdCSV(R){
   const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"',out=[];let skip=0;
   let sv=0;for(const r of R){const x=r.x,v=r.v;if(x.la==null&&x.p){const cc=coordsFor(x.p,x);if(cc){x.la=cc[0];x.ln=cc[1];sv=1}}if(x.la==null||x.ln==null||!x.p){skip++;continue}
-    const sp=(v.s||'').split(' '),us=x.la<49,pr=us?'':((x.ln<-120||(x.ln<-114.2&&x.la<54.5))?'BC':'AB'),[yy,mm,dd]=x.d.split('-');
-    out.push([v.n,sp[0]||'',sp.slice(1).join(' '),'X','',x.p,x.la,x.ln,mm+'/'+dd+'/'+yy,'',pr,us?'US':'CA','Incidental',1,'','N','','','Logged with The Neighbourhood Flock'].map(q).join(','))}
+    const sp=(v.s||'').split(' '),ca=x.la>=49&&x.la<60&&x.ln>-139&&x.ln<-110,pr=ca?((x.ln<-120||(x.ln<-114.2&&x.la<54.5))?'BC':'AB'):'',[yy,mm,dd]=x.d.split('-');
+    out.push([v.n,sp[0]||'',sp.slice(1).join(' '),'X','',x.p,x.la,x.ln,mm+'/'+dd+'/'+yy,'',pr,ca?'CA':'','Incidental',1,'','N','','','Logged with The Neighbourhood Flock'].map(q).join(','))}
   if(sv)saveML();
   if(!out.length){$('#mres').textContent=(skip?skip+(skip==1?' sighting has':' sightings have')+' no map location, so none could be exported. ':'Nothing to export. ')+'Sightings added with “I saw this” get a location automatically.';return}
   const txt=out.join('\r\n')+'\r\n';
