@@ -488,12 +488,12 @@ let OFFER=0;function offerSound(b,e){if(nos(b)){snd('No recording available for 
 function setDM(on){document.body.classList.toggle('dm',on);names=on?false:$('#nm').checked;$('#tip').style.display='none';setTimeout(()=>birds.length&&render(),60);if(on){try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}}
 $('#dm').onclick=()=>setDM(true);
 const PHONE=true;
-function syncNear(){$('#reg').style.display=$('#loc').style.display=NEAR?'none':'';$('#nr').classList.toggle('on',!!NEAR);$('#nrd').style.display=NEAR?'':'none'}
+function syncNear(){$('#reg').style.display=$('#loc').style.display=NEAR?'none':'';$('#nr').classList.toggle('on',!!NEAR);$('#nr').textContent=NEAR?'📍 Near me · on (tap to turn off)':'📍 Near me';$('#nrd').style.display=NEAR?'':'none'}
 function setNear(on){if(!on){NEAR=null;ls('near','0')}syncNear()}
 async function goNear(){note('Finding your location…');const g=await geo(60000);
   if(!g){NEAR=null;syncNear();ls('near','0');load();snd('Couldn’t get your location, so showing '+esc($('#loc').value)+'. Allow Location for this site in your phone or browser settings, then tap 📍 Near me.');return}
   NEAR={la:g.la,ln:g.ln,d:+$('#nrd').value};ls('near','1');syncNear();load()}
-$('#nrd').value=ls('nrd')||'5';$('#nr').onclick=()=>goNear();
+$('#nrd').value=ls('nrd')||'5';$('#nr').onclick=()=>{if(NEAR){setNear(0);load()}else goNear()};
 $('#nrd').onchange=()=>{ls('nrd',$('#nrd').value);if(NEAR){NEAR.d=+$('#nrd').value;load()}};
 if(ls('near')==='1'||(PHONE&&ls('near')==null))goNear();else load();
 (function(){let wl;async function w(){try{if(navigator.wakeLock&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}}w();document.addEventListener('visibilitychange',w);addEventListener('click',w,{once:true})})();
