@@ -65,6 +65,12 @@ header{padding:6px 10px;gap:6px}h1{font-size:15px;margin:0 auto 0 0}#sum{width:1
 #mtab tr{border-bottom:1px solid var(--line);padding:6px 0}#mtab td{border:0;padding:2px 0}#mtab td:first-child{font-weight:bold}
 #mtab input{width:100%;min-width:0}
 #fres{overflow-x:auto}footer{font-size:11px}#ex{padding:4px 10px}}
+@media screen and (max-width:700px){
+#sheet{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:12;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#sheet>#tip,#sheet>#snd,#sheet>#act{position:static!important;transform:none!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;max-width:none!important;width:100%;margin:0}
+#sheet>#snd,#sheet>#act{pointer-events:auto;text-align:center}
+#sheet>#snd button,#sheet>#act button{width:100%;margin:0}
+#sheet>#tip{font-size:15px;padding:10px 12px}}
 </style></head><body>
 <header><h1>The Neighbourhood Flock</h1><span id="sum"></span><div id="ctl">
 <button id="nr">📍 Near me</button><select id="nrd" style="display:none"><option value="1">1 km</option><option value="2">2 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="25">25 km</option></select> <select id="reg"></select><select id="loc"></select>
@@ -474,6 +480,7 @@ function fillFlt(){$('#fp').innerHTML='<div class="fa"><a id="fall">Select all</
 fillFlt();addEventListener('click',e=>{const d=$('#flt');if(d.open&&!e.composedPath().includes(d))d.open=false});
 $('#kb').onclick=ask;$('#fb').onclick=findBird;$('#ml').onclick=myList;updML();
 $('#ft').innerHTML='Sightings: <a href="https://ebird.org" target="_blank" rel="noopener">eBird</a> (Cornell Lab of Ornithology) for the place you picked. Birds are drawn in proportion to their real size (approximate), and kept near their family. Drawings: Teddy Warner’s <a href="https://theodore.net/projects/AvianVisitors/" target="_blank" rel="noopener">Avian Visitors</a> and community sets from SupraBitKid, RoqueAlonso and theskyisthelimit (CC BY-NC-SA 4.0), plus some made by the page’s owner. Tap a bird for details; a button appears to hear its call (sounds from <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto</a> recordists, each credited when played); press and hold to open its eBird page. Names in green are birds on your list (My list).';
+{const sh=document.createElement('div');sh.id='sheet';document.body.append(sh);sh.append($('#tip'),$('#snd'),$('#act'))}
 {const CR=$('#ft').innerHTML;const short=()=>{$('#ft').innerHTML='<a id="crb" style="cursor:pointer;text-decoration:underline">ⓘ Credits</a>';$('#ft').style.cssText='padding:3px 10px;text-align:right;font-size:12px';$('#crb').onclick=()=>panel('<h3 style="margin:0 0 8px">Credits</h3><p style="font-size:14px;line-height:1.45">'+CR+'</p>')};setTimeout(short,5000)}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>birds.length&&render(),250)});
 setInterval(()=>K&&load(),900000);
